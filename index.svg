@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position: fixed; inset: 0;">
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <body xmlns="http://www.w3.org/1999/xhtml" lang="en" style="margin: 0; width: 100%; height: 100%; min-height: 100vh; overflow: auto; background: #050b11; color: #edf5ff;">
+      <div id="root"></div>
+      <script><![CDATA[
+(() => {
+  const ns = 'http://www.w3.org/1999/xhtml';
+  const body = document.querySelector('body');
+  if (!body) return;
+  const svgRoot = document.documentElement;
+
+  const head = document.createElementNS(ns, 'head');
+  body.prepend(head);
+
+  const htmlRoot = body.parentElement && body.parentElement.namespaceURI === ns
+    ? body.parentElement
+    : body;
+
+  try {
+    Object.defineProperty(document, 'head', {
+      configurable: true,
+      get() {
+        return head;
+      },
+    });
+  } catch {}
+
+  try {
+    Object.defineProperty(document, 'body', {
+      configurable: true,
+      get() {
+        return body;
+      },
+    });
+  } catch {}
+
+  try {
+    Object.defineProperty(document, 'documentElement', {
+      configurable: true,
+      get() {
+        return htmlRoot;
+      },
+    });
+  } catch {}
+
+  try {
+    Object.defineProperty(svgRoot, 'className', {
+      configurable: true,
+      get() {
+        return svgRoot.getAttribute('class') || '';
+      },
+      set(value) {
+        svgRoot.setAttribute('class', value || '');
+      },
+    });
+  } catch {}
+
+  const originalCreateElement = document.createElement.bind(document);
+  document.createElement = function createElement(tagName, options) {
+    return typeof tagName === 'string'
+      ? document.createElementNS(ns, tagName, options)
+      : originalCreateElement(tagName, options);
+  };
+})();
+]]></script>
+      <script><![CDATA[
+(() => {
+  const ns = 'http://www.w3.org/1999/xhtml';
+  const body = document.querySelector('body');
+  if (!body) return;
+  const svgRoot = document.documentElement;
+
+  const head = document.createElementNS(ns, 'head');
+  body.prepend(head);
+
+  const htmlRoot = body.parentElement && body.parentElement.namespaceURI === ns
+    ? body.parentElement
+    : body;
+
+  try {
+    Object.defineProperty(document, 'head', {
+      configurable: true,
+      get() {
+        return head;
+      },
+    });
+  } catch {}
+
+  try {
+    Object.defineProperty(document, 'body', {
+      configurable: true,
+      get() {
+        return body;
+      },
+    });
+  } catch {}
+
+  try {
+    Object.defineProperty(document, 'documentElement', {
+      configurable: true,
+      get() {
+        return htmlRoot;
+      },
+    });
+  } catch {}
+
+  try {
+    Object.defineProperty(svgRoot, 'className', {
+      configurable: true,
+      get() {
+        return svgRoot.getAttribute('class') || '';
+      },
+      set(value) {
+        svgRoot.setAttribute('class', value || '');
+      },
+    });
+  } catch {}
+
+  const originalCreateElement = document.createElement.bind(document);
+  document.createElement = function createElement(tagName, options) {
+    return typeof tagName === 'string'
+      ? document.createElementNS(ns, tagName, options)
+      : originalCreateElement(tagName, options);
+  };
+})();
+]]></script>
+    
+      <style><![CDATA[
+html, body { margin: 0; min-height: 100%; background: #050b11; color: #edf5ff; }
+body { background-size: 24px 24px; opacity: 1; }
+#cosmic-gate { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 18px; box-sizing: border-box; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: #edf5ff; background: radial-gradient(ellipse at 50% 0%, rgba(85,201,242,.16), transparent 50%), radial-gradient(circle at 12% 18%, rgba(255,255,255,.7) 0 1px, transparent 1.5px), radial-gradient(circle at 78% 34%, rgba(255,255,255,.55) 0 1px, transparent 1.5px), radial-gradient(circle at 36% 82%, rgba(255,255,255,.5) 0 1px, transparent 1.5px), radial-gradient(circle at 90% 88%, rgba(255,255,255,.6) 0 1px, transparent 1.5px), linear-gradient(180deg, #080f1b, #050b11); }
+#cosmic-gate *, #cosmic-gate *::before, #cosmic-gate *::after { box-sizing: border-box; }
+#cosmic-gate .cg-card { width: min(420px, 96vw); padding: 30px; border: 1px solid rgba(85,201,242,.4); border-radius: 22px; background: linear-gradient(145deg, rgba(20,39,63,.92), rgba(8,15,27,.96)); box-shadow: 0 28px 90px rgba(0,0,0,.6); }
+#cosmic-gate .cg-mark { display: grid; width: 52px; height: 52px; place-items: center; border: 1px solid rgba(139,220,255,.35); border-radius: 15px; background: linear-gradient(145deg, #12a8c9, #356de6 72%, #6554dc); box-shadow: 0 8px 24px rgba(19,148,209,.3); color: #fff; font-size: 24px; font-weight: 900; }
+#cosmic-gate .cg-eyebrow { margin-top: 16px; font-size: 11px; letter-spacing: .22em; color: #8fd9f5; font-weight: 800; }
+#cosmic-gate h1 { margin: 8px 0; font-size: 28px; line-height: 1.2; letter-spacing: -.02em; }
+#cosmic-gate p { margin: 0; color: #9fb6c6; line-height: 1.5; font-size: 14px; }
+#cosmic-gate label { display: block; margin-top: 14px; font-size: 13px; color: #b7cbd5; }
+#cosmic-gate input { display: block; width: 100%; margin-top: 6px; padding: 12px 13px; border: 1px solid rgba(128,168,199,.28); border-radius: 11px; background: #071422; color: #f0f7ff; font: inherit; outline: none; }
+#cosmic-gate .cg-msg { min-height: 22px; margin-top: 12px; font-size: 13px; color: #ffbf8d; }
+#cosmic-gate .cg-primary { width: 100%; margin-top: 6px; padding: 13px; border: 0; border-radius: 12px; background: linear-gradient(135deg, #12a8c9, #356de6 72%, #6554dc); color: #fff; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 8px 22px rgba(53,109,230,.35); }
+#cosmic-gate .cg-foot { margin-top: 18px; text-align: center; font-size: 11px; letter-spacing: .14em; color: #6f8ba0; text-transform: uppercase; }
+      ]]></style>
+      <section id="cosmic-gate" role="dialog" aria-modal="true" aria-labelledby="cg-title">
+        <div class="cg-card">
+          <div class="cg-mark" aria-hidden="true">C</div>
+          <div class="cg-eyebrow">COSMIC PR-XY</div>
+          <h1 id="cg-title">Continue with your Cosmic account</h1>
+          <p>Sign in with your Cosmic account to open Cosmic Pr-xy. Accounts are created and managed by Cosmic.</p>
+          <a id="cg-continue" class="cg-primary" target="_top" rel="noopener" href="https://cosmicv2.v75ultimate.workers.dev/apps/cosmic-pr-xy/login.html" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;padding:13px;border-radius:12px;background:linear-gradient(135deg,#12a8c9,#356de6 72%,#6554dc);color:#fff;font-weight:800;margin-top:6px">Continue with Cosmic</a><p id="cg-status" class="cg-msg" role="status">Sign in on Cosmic to open Cosmic Pr-xy. Your password is not entered on this page.</p>
+          <p class="cg-foot">Powered by Cosmic</p>
+        </div>
+      </section>
+    <script><![CDATA[
+window.__COSMIC_THEME_CSS__ = "/* Cosmic theme for the Pr-xy app shell: black base with blue accents.\n * Overrides the engine's theme variables and page background. */\n[class] {\n  --nav-bg: rgba(2, 6, 14, .92) !important;\n  --nav-border: rgba(56, 130, 255, .32) !important;\n  --search-border: rgba(56, 130, 255, .36) !important;\n  --search-bg: rgba(4, 12, 28, .9) !important;\n  --search-ph: #7f97b8 !important;\n  --search-color: #e8f1ff !important;\n  --settings-panel: rgba(4, 12, 28, .97) !important;\n  --settings-border: rgba(56, 130, 255, .32) !important;\n  --apps-bg: rgba(4, 12, 28, .9) !important;\n  --apps-border: rgba(56, 130, 255, .32) !important;\n  --apps-text: #e8f1ff !important;\n  --apps-ph: #7f97b8 !important;\n  --item-bg: rgba(8, 20, 44, .92) !important;\n  --item-border: rgba(56, 130, 255, .32) !important;\n}\nhtml, body {\n  background-color: #000008 !important;\n  background-image:\n    radial-gradient(circle at 15% 0%, rgba(40, 110, 255, .16), transparent 30%),\n    radial-gradient(circle at 90% 90%, rgba(20, 60, 200, .12), transparent 32%),\n    radial-gradient(circle at 12% 18%, rgba(200, 225, 255, .7) 0 1px, transparent 1.5px),\n    radial-gradient(circle at 78% 34%, rgba(200, 225, 255, .55) 0 1px, transparent 1.5px),\n    radial-gradient(circle at 36% 82%, rgba(200, 225, 255, .5) 0 1px, transparent 1.5px) !important;\n  color: #e8f1ff !important;\n}\n#root { background: transparent !important; }\n";
+]]></script>
+<script><![CDATA[
+/*
+ * DogeHub Cosmic Pr-xy gate (runs on the jsDelivr index.svg).
+ *
+ * 1. Asks the check page on GitHub Pages whether this browser is signed in to
+ *    Cosmic with Entry. The check page only answers the parent that asked, and
+ *    the reply carries two booleans, never a token or password.
+ * 2. Signed in with Entry: removes this gate and loads the Pr-xy engine
+ *    (./UqXob4bh.js) on this page, the same as the earlier CDN build.
+ * 3. Otherwise: shows "Continue with Cosmic", which opens Cosmic's login page in
+ *    the top window and returns here afterwards.
+ *
+ * The check page URL is derived from this file's jsDelivr address, so a copy of
+ * the repo under another owner or name uses its own GitHub Pages site.
+ * Nothing is stored by this script.
+ */
+
+/*
+ * Best-effort popup guard. It blocks window.open calls with no user click and
+ * popups to known ad networks. It cannot see popups created inside a
+ * cross-origin frame.
+ */
+(() => {
+  if (window.__COSMIC_POPUP_GUARD__) return;
+  window.__COSMIC_POPUP_GUARD__ = true;
+  const nativeOpen = window.open;
+  const AD_HOSTS = /(^|\.)(overhearappointdare|popads|popcash|propellerads|adsterra|monetag|exoclick|onclickads|juicyads|trafficjunky|hilltopads|adcash|clickadu|revcontent|taboola|outbrain|doubleclick|googlesyndication|highperformanceformat|profitableratecpm|effectivegatecpm)\.[a-z.]+$/i;
+  window.open = function (url, ...rest) {
+    let host = '';
+    try { host = new URL(String(url || ''), location.href).hostname; } catch (_) {}
+    if (!navigator.userActivation || !navigator.userActivation.isActive) return null;
+    if (AD_HOSTS.test(host)) return null;
+    return nativeOpen.call(window, url, ...rest);
+  };
+})();
+
+(() => {
+  'use strict';
+  if (window.__COSMIC_PRXY_GATE__) return;
+  window.__COSMIC_PRXY_GATE__ = true;
+
+  const COSMIC = 'https://cosmicv2.v75ultimate.workers.dev';
+  const LOGIN_PATH = '/apps/cosmic-pr-xy/login.html';
+  const CHECK_TIMEOUT_MS = 6000;
+
+  const gate = document.getElementById('cosmic-gate');
+  const button = document.getElementById('cg-continue');
+  const status = document.getElementById('cg-status');
+  if (!gate || !button || !status) return;
+
+  // Only a jsDelivr GitHub file address gets a check page. Anything else signs out.
+  function checkPageUrl() {
+    const m = location.pathname.match(/^\/gh\/([^/]+)\/([^@/]+)@/);
+    if (location.hostname !== 'cdn.jsdelivr.net' || !m) return null;
+    return 'https://' + m[1].toLowerCase() + '.github.io/' + m[2] + '/';
+  }
+
+  // Send the user to Cosmic's login and back to this exact file afterwards.
+  const here = new URL(location.href);
+  here.search = '';
+  here.hash = '';
+  const loginUrl = new URL(LOGIN_PATH, COSMIC);
+  loginUrl.searchParams.set('return', here.href);
+  button.href = loginUrl.href;
+  button.target = '_top';
+  button.rel = 'noopener';
+
+  button.hidden = true;
+  status.textContent = 'Checking your Cosmic sign-in...';
+
+  let finished = false;
+  let timer = null;
+  let frame = null;
+  let origin = null;
+
+  function startEngine() {
+    gate.remove();
+    const entry = document.createElement('script');
+    entry.type = 'module';
+    entry.setAttribute('crossorigin', '');
+    entry.src = './UqXob4bh.js';
+    document.body.appendChild(entry);
+  }
+
+  function showSignIn(message) {
+    status.textContent = message;
+    button.hidden = false;
+  }
+
+  function finish(signedIn, entry) {
+    if (finished) return;
+    finished = true;
+    clearTimeout(timer);
+    window.removeEventListener('message', onMessage);
+    if (frame) frame.remove();
+    if (signedIn && entry) {
+      startEngine();
+    } else if (signedIn) {
+      showSignIn('You are signed in to Cosmic, but Cosmic Entry is required to open Cosmic Pr-xy.');
+    } else {
+      showSignIn('Sign in on Cosmic to open Cosmic Pr-xy. Your password is not entered on this page.');
+    }
+  }
+
+  function onMessage(event) {
+    if (!frame || event.source !== frame.contentWindow || event.origin !== origin) return;
+    const data = event.data;
+    if (!data || data.type !== 'dogehub-cosmic-check') return;
+    finish(data.signedIn === true, data.entry === true);
+  }
+
+  const checkUrl = checkPageUrl();
+  if (!checkUrl) {
+    showSignIn('Sign in on Cosmic to open Cosmic Pr-xy. Your password is not entered on this page.');
+    return;
+  }
+  origin = new URL(checkUrl).origin;
+
+  frame = document.createElement('iframe');
+  frame.title = 'Cosmic sign-in check';
+  frame.setAttribute('aria-hidden', 'true');
+  frame.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
+  frame.src = checkUrl;
+  frame.addEventListener('load', () => {
+    if (!finished && frame && frame.contentWindow) {
+      frame.contentWindow.postMessage({ type: 'dogehub-cosmic-check-request' }, origin);
+    }
+  });
+  window.addEventListener('message', onMessage);
+  timer = setTimeout(() => finish(false, false), CHECK_TIMEOUT_MS);
+  document.body.appendChild(frame);
+})();
+]]></script>
+<script><![CDATA[
+/*
+ * Cosmic look for the Pr-xy engine. Cosmetic and popup guard only; the engine's
+ * own code is not modified.
+ *  - Applies cosmic-theme.css (blue and black).
+ *  - Replaces the outlined logo image and the page title with a Cosmic wordmark.
+ *  - Hides the bottom bar items, the Discord tile and the Games section.
+ *  - Blocks popups: window.open is disabled and clicks on new-tab links are
+ *    cancelled, so ad pages cannot open in a new tab.
+ */
+(() => {
+  'use strict';
+  if (window.__COSMIC_LOOK__) return;
+  window.__COSMIC_LOOK__ = true;
+
+  const BRAND = 'Cosmic Pr-xy';
+  const HIDE_LABELS = ['Discord', 'Bookmarks', 'Support us', 'Disable Ads', 'about:blank', 'Games'];
+  const HIDE_ATTR = 'data-cosmic-hidden';
+  const LOGO_SVG =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="260" height="56" viewBox="0 0 260 56">' +
+    '<text x="0" y="40" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="34" font-weight="700" fill="#e6f4ff">Cosmic Pr-xy</text>' +
+    '</svg>';
+  const LOGO_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent(LOGO_SVG);
+
+  const AD_HOST = /(^|\.)(overhearappointdare\.com|fancapitalize\.com|popads\.net|popcash\.net|propellerads\.com|adsterra\.com|monetag\.com|exoclick\.com|onclickads\.net|juicyads\.com|trafficjunky\.net|hilltopads\.net|adcash\.com|clickadu\.com)$/i;
+
+  function applyTheme() {
+    const css = typeof window.__COSMIC_THEME_CSS__ === 'string' ? window.__COSMIC_THEME_CSS__ : '';
+    if (!css || document.getElementById('cosmic-theme-style')) return;
+    const style = document.createElement('style');
+    style.id = 'cosmic-theme-style';
+    style.textContent = css;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  // Popup guard. Nothing may open a new window from this page.
+  const blockedOpen = function () { return null; };
+  try { window.open = blockedOpen; } catch (_) {}
+  document.addEventListener('click', (event) => {
+    const link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+    if (!link) return;
+    let host = '';
+    try { host = new URL(link.href, location.href).hostname; } catch (_) {}
+    if (link.target === '_blank' || AD_HOST.test(host)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  document.addEventListener('auxclick', (event) => {
+    if (event.target && event.target.closest && event.target.closest('a[href]')) event.preventDefault();
+  }, true);
+
+  // Hide the item that holds a label, but not a larger container that holds other items.
+  function hideLabelItem(el, label) {
+    let target = el;
+    while (target.parentElement && target.parentElement !== document.body
+           && target.parentElement.textContent.trim() === label) {
+      target = target.parentElement;
+    }
+    target.setAttribute(HIDE_ATTR, '1');
+  }
+
+  function swapLogos() {
+    for (const img of document.querySelectorAll('img')) {
+      const src = img.getAttribute('src') || '';
+      if (/logo\.svg(\?|$)/i.test(src) && img.src !== LOGO_URI) {
+        img.src = LOGO_URI;
+        img.alt = BRAND;
+      }
+    }
+  }
+
+  function renameBrand() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const pending = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (/dogeu?b/i.test(node.nodeValue)) pending.push(node);
+    }
+    for (const node of pending) node.nodeValue = node.nodeValue.replace(/dogeu?b(\s*[a-z]*)?/gi, BRAND);
+    for (const el of document.querySelectorAll('[title],[aria-label],[alt]')) {
+      for (const attr of ['title', 'aria-label', 'alt']) {
+        const v = el.getAttribute(attr);
+        if (v && /dogeu?b/i.test(v)) el.setAttribute(attr, v.replace(/dogeu?b/gi, BRAND));
+      }
+    }
+    if (document.title !== BRAND) document.title = BRAND;
+  }
+
+  function tidy() {
+    if (!document.body) return;
+    if (!document.getElementById('cosmic-hide-style')) {
+      const style = document.createElement('style');
+      style.id = 'cosmic-hide-style';
+      style.textContent = '[' + HIDE_ATTR + ']{display:none !important}';
+      (document.head || document.documentElement).appendChild(style);
+    }
+    // A Games heading hides its whole section, including the game tiles.
+    for (const h of document.body.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
+      if (h.textContent.trim() !== 'Games' || h.hasAttribute(HIDE_ATTR)) continue;
+      const box = h.closest('section,[role="region"]') || h.parentElement;
+      if (box && box !== document.body) box.setAttribute(HIDE_ATTR, '1');
+    }
+    for (const el of document.body.querySelectorAll('*')) {
+      if (el.children.length !== 0 || el.hasAttribute(HIDE_ATTR)) continue;
+      const text = el.textContent.trim();
+      if (HIDE_LABELS.includes(text)) hideLabelItem(el, text);
+    }
+    swapLogos();
+    renameBrand();
+  }
+
+  applyTheme();
+  let queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    setTimeout(() => { queued = false; applyTheme(); tidy(); }, 50);
+  }
+  const start = () => {
+    tidy();
+    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['src', 'title', 'aria-label', 'alt'] });
+  };
+  if (document.body) start();
+  else document.addEventListener('DOMContentLoaded', start);
+})();
+]]></script>
+    </body>
+  </foreignObject>
+</svg>
